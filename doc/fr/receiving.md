@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c764a44338bcfec4be0904ec9c622b3ea5509304e93feb047fcb3b73b05ccbab -->
+<!-- phil-dev source-sha256=5c317b62f1bd9e8506431386f04d344e72bed4f568ab388d0c115ef3eb4e3858 -->
 # Recevoir du courrier
 
 ## Le port
@@ -143,9 +143,10 @@ Les vérifications se font dans cet ordre :
 4. Un auteur authentifié que l'annuaire des expéditeurs ne connaît pas est retenu, rejeté ou accepté, selon
    `unknown_sender`.
 5. Un destinataire qui porte un jeton de réponse à la signature fausse retient le message.
-6. Un message coupé par une limite du lecteur est retenu, `truncated` ; un message dont les parties s'imbriquent plus
-   profondément que `max_depth` l'est aussi, `too_deeply_nested`, pour qu'un modérateur distingue une poupée russe d'un
-   gros message.
+6. Un message coupé par une limite du lecteur est retenu, `truncated`, comme celui qu'un autre logiciel pourrait lire
+   autrement, par exemple une multipartie à deux frontières : une pièce jointe pourrait s'y cacher. Un message dont les
+   parties s'imbriquent plus profondément que `max_depth` l'est aussi, `too_deeply_nested`, pour qu'un modérateur
+   distingue une poupée russe d'un gros message.
 7. Chaque pièce jointe est analysée, celles d'un message transféré (`message/rfc822`) aussi : une pièce infectée
    rejette le message, une pièce qui n'a pas pu être analysée le retient.
 
@@ -208,7 +209,8 @@ réponse.
 
 Un message peut être remis deux fois — un worker arrêté, une livraison réessayée — : un traitement crée son contenu une
 fois par clé. Une exception qu'il lève passe et laisse le message dans le magasin ; le tube répond 75 et le serveur de
-courrier réessaie.
+courrier réessaie. Gardez la clé et le contenu dans une seule transaction, les deux ou aucun, sinon un échec entre les
+deux range le message deux fois ou jamais ; `HelpdeskReplies` le fait.
 
 ## Les réponses à une demande du service d'assistance
 

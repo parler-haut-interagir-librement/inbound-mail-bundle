@@ -140,8 +140,10 @@ The checks are made in this order:
      `unauthenticated` is `reject`.
 4. An authenticated author the sender directory does not know is held, rejected or accepted, as `unknown_sender` says.
 5. A recipient that carries a reply token whose signature is wrong holds the message.
-6. A message a limit of the reader cut holds the message, `truncated`; a message whose parts nest deeper than
-   `max_depth` holds it, `too_deeply_nested`, so that a moderator tells a message built to nest from a large one.
+6. A message a limit of the reader cut holds the message, `truncated`, and so does one that another program could read
+   otherwise, such as a multipart with two boundaries: an attachment could be hidden in it. A message whose parts nest
+   deeper than `max_depth` holds it, `too_deeply_nested`, so that a moderator tells a message built to nest from a large
+   one.
 7. Each attachment is scanned, those of a forwarded message (`message/rfc822`) too: an infected one rejects the
    message, one that could not be scanned holds it.
 
@@ -201,7 +203,8 @@ nothing, as in a reply written under the quote, the whole text is the reply.
 
 A message may be handed twice — a worker stopped, a delivery retried —: a handler creates its content once per key. An
 exception it throws goes through and leaves the message in the store; the pipe answers 75 and the mail server tries
-again.
+again. Keep the key and the content in one transaction, both or neither, or a failure between the two files the message
+twice or never; `HelpdeskReplies` does.
 
 ## Replies to a help desk request
 

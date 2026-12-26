@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=21aebf010d1a14fef93d5c4b10431f43486718b7ce8ae836ad485e6b846fa682 -->
+<!-- phil-dev source-sha256=69ddd0cec86bbc7a63cb9eb89e99c48c9b65016bd4b33f47b1b8f6607c8307f3 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/inbound-mail-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/conversation-bundle` 0.3, sa dernière version de sécurité, et aucune
+  plus ancienne.
+- Les dépendances de développement prennent `phil/helpdesk-bundle` 0.4, la version mineure qu'ouvre sa branche
+  principale, et aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale,
+  ainsi que 0.5.
+- Les dépendances de développement nomment `phil/user-blocks` 0.1.
+
+### Corrigé
+
+- Un courriel au service d'assistance dont le traitement échouait à mi-chemin recevait deux réponses, ou ouvrait deux
+  demandes, à son retour, et deux workers avec le même courriel le rangeaient chacun. `HelpdeskReplies` note le courriel
+  avec sa réponse ou sa demande, les deux ou aucun.
+- La réponse d'un demandeur qui avait quitté la conversation de sa demande échouait à chaque fois. Elle est rangée, et
+  l'y ramène.
+
+### Sécurité
+
+- Refuse `phil/helpdesk-bundle` avant la 0.4.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
+- Exige au moins `phil/mime-reader` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées. Un message écrit pour cacher une pièce jointe à l'analyse est maintenant retenu comme `truncated`, ou sa
+  pièce jointe est trouvée et analysée.
 
 ## 0.1.0-alpha - 2026-12-18
 
@@ -62,4 +90,3 @@ Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://k
   (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
   `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ; `symfony/webhook` `CVE-2026-149651`.
 - Exige `phil/upload-scan` 0.1.2-alpha ou plus récent, sa dernière version de sécurité.
-

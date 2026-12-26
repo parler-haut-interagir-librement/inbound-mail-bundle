@@ -6,6 +6,32 @@ All notable changes to `phil/inbound-mail-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.1-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements take `phil/conversation-bundle` 0.3, its latest security release, and no earlier one.
+- The development requirements take `phil/helpdesk-bundle` 0.4, the minor version its main branch opens, and no earlier
+  one.
+- The development requirements accept `phil/safe-http` 0.6, the minor version its main branch opens, as well as 0.5.
+- The development requirements name `phil/user-blocks` 0.1.
+
+### Fixed
+
+- A mail to a help desk whose handling failed halfway was answered twice, or opened a request twice, when it came back,
+  and two workers with the same mail each filed it. `HelpdeskReplies` notes the mail with its answer or its request,
+  both or neither.
+- A reply of a requester who had left the conversation of their request failed each time. It is filed, and brings them
+  back.
+
+### Security
+
+- Refuses `phil/helpdesk-bundle` before 0.4.0-alpha, its latest security release, when installed; earlier versions are
+  no longer accepted.
+- Requires `phil/mime-reader` 0.2.0-alpha, its latest security release, at least; earlier versions are no longer
+  accepted. A message written to hide an attachment from the scan is now held as `truncated`, or its attachment is found
+  and scanned.
+
 ## 0.1.0-alpha - 2026-12-18
 
 ### Added
@@ -56,4 +82,3 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   `CVE-2026-149628` (high), `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
   `CVE-2026-151222` and `CVE-2026-150267`; `symfony/webhook` `CVE-2026-149651`.
 - Requires `phil/upload-scan` 0.1.2-alpha or later, its latest security release.
-
