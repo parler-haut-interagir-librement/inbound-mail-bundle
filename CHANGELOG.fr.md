@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=69ddd0cec86bbc7a63cb9eb89e99c48c9b65016bd4b33f47b1b8f6607c8307f3 -->
+<!-- phil-dev source-sha256=aa2e21479516558cb6c9cf9589c6ebc3d904d27dda0cf45590efe6a6849b213c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/inbound-mail-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-29
+
+### Sécurité
+
+- Refuse `phil/helpdesk-bundle` avant la 0.5.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
+
+### Modifié
+
+- Exige `symfony/event-dispatcher` : le bundle émet des événements, et rien ne les émettait dans une application qui ne
+  l'avait pas.
 
 ## 0.1.1-alpha - 2026-12-26
 
