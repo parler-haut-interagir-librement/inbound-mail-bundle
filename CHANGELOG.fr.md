@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=aa2e21479516558cb6c9cf9589c6ebc3d904d27dda0cf45590efe6a6849b213c -->
+<!-- phil-dev source-sha256=b307d4947914f1cef44e478c952dc2316cd87d79316949dcdd8f3190bbb78df1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/inbound-mail-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.3-alpha - 2027-01-01
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/helpdesk-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.5.
+
+### Corrigé
+
+- Une réponse écrite entre les lignes citées est gardée en entier, avec les citations auxquelles elle répond :
+  `ReplyExtractor` la coupait au premier `On … wrote:` ou `Le … a écrit :`, et la suite n'arrivait jamais dans la
+  demande, sans aucun signe.
+- `HelpdeskReplies` range une seule fois un courriel sans `Message-ID`, ou dont le service d'assistance ne peut pas noter
+  le `Message-ID`, qu'un worker arrêté remet de nouveau : il note la clé du message à la place.
 
 ## 0.1.2-alpha - 2026-12-29
 

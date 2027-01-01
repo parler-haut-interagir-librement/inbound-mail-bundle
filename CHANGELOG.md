@@ -6,6 +6,20 @@ All notable changes to `phil/inbound-mail-bundle` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2027-01-01
+
+### Changed
+
+- The development requirements accept `phil/helpdesk-bundle` 0.6, the minor version its main branch opens, as well as
+  0.5.
+
+### Fixed
+
+- A reply written between the quoted lines is kept whole, with the quotes it answers: `ReplyExtractor` cut it at the
+  first `On … wrote:` or `Le … a écrit :`, and the rest never reached the request, without a sign.
+- `HelpdeskReplies` files once a mail without a `Message-ID`, or with one the help desk cannot note, that a stopped
+  worker hands again: it notes the key of the message instead.
+
 ## 0.1.2-alpha - 2026-12-29
 
 ### Security
